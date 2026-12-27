@@ -54,7 +54,7 @@ class HT16K33(object):
     def begin(self):
         """Initialize driver with LEDs enabled and all turned off."""
         # Turn on the oscillator.
-        self._device.write_i2c_block_data(self._i2c_addr, HT16K33_SYSTEM_SETUP | HT16K33_OSCILLATOR, [])
+        self._device.write_byte(self._i2c_addr, HT16K33_SYSTEM_SETUP | HT16K33_OSCILLATOR)
         # Turn display on with no blinking.
         self.set_blink(HT16K33_BLINK_OFF)
         # Set display to full brightness.
@@ -74,7 +74,7 @@ class HT16K33(object):
         if frequency not in [HT16K33_BLINK_OFF, HT16K33_BLINK_2HZ,
                              HT16K33_BLINK_1HZ, HT16K33_BLINK_HALFHZ]:
             raise ValueError('Frequency must be one of HT16K33_BLINK_OFF, HT16K33_BLINK_2HZ, HT16K33_BLINK_1HZ, or HT16K33_BLINK_HALFHZ.')
-        self._device.write_i2c_block_data(self._i2c_addr, HT16K33_BLINK_CMD | HT16K33_BLINK_DISPLAYON | frequency, [])
+        self._device.write_byte(self._i2c_addr, HT16K33_BLINK_CMD | HT16K33_BLINK_DISPLAYON | frequency)
 
     def set_brightness(self, brightness):
         """Set brightness of entire display to specified value.
@@ -85,7 +85,7 @@ class HT16K33(object):
         if brightness < 0 or brightness > 15:
             raise ValueError('Brightness must be a value of 0 to 15.')
 
-        self._device.write_i2c_block_data(self._i2c_addr, HT16K33_CMD_BRIGHTNESS | brightness, [])
+        self._device.write_byte(self._i2c_addr, HT16K33_CMD_BRIGHTNESS | brightness)
         self.brightness = brightness
 
     def set_led(self, led, value):
